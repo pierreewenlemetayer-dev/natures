@@ -80,5 +80,6 @@ $('print-corrected').addEventListener('click',()=>printExercise(true));
 $('print-results').addEventListener('click',printResults);
 buttons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.class)));
 $('next').addEventListener('click',()=>{if(index===-1||index>=deck.length){try{deck=build();part++;index=0;score=0;history.length=0;render();}catch(err){console.error(err);$('feedback').textContent='Impossible de préparer la partie. Réessaie.';}return;}if(!answered)return;if(index===deck.length-1){$('word').textContent=score+' / '+deck.length;$('feedback').textContent='Partie terminée !';buttons.forEach(b=>b.disabled=true);$('subchoices').hidden=true;$('progress').textContent='Partie '+part;$('print-results').hidden=false;completed.push({number:part,score,items:deck.map(item=>({...item,answers:[...item.answers]})),answers:history.map(x=>({...x}))});$('next').textContent='Recommencer';$('next').hidden=false;index=deck.length;return;}index++;render();});
+window.__naturesActive=()=>index>=0&&index<deck.length;
 $('home').addEventListener('click',e=>{if(index>=0&&index<deck.length&&!confirm('Une partie est en cours. Revenir à l’accueil ?'))e.preventDefault();});
 })();
