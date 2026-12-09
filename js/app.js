@@ -9,8 +9,8 @@ const random=(a)=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*
 
 const groups=buttons.map(b=>({key:b.dataset.class,label:b.textContent,keys:types[b.dataset.class]?types[b.dataset.class].map(t=>b.dataset.class==='conjonction'?t:b.dataset.class+':'+t):[b.dataset.class]}));
 const allKeys=groups.flatMap(g=>g.keys);let selectedKeys=null;
-const gear=document.createElement('button');gear.type='button';gear.textContent='⚙';gear.title='Paramètres';gear.setAttribute('aria-label','Paramètres');gear.style.cssText='background:transparent;border:0;color:inherit;font-size:1.35rem;cursor:pointer;padding:4px 8px';
-document.querySelector('.status').append(gear);
+const gear=document.createElement('button');gear.type='button';gear.textContent='⚙';gear.title='Paramètres';gear.setAttribute('aria-label','Paramètres');gear.style.cssText='display:block;margin:8px auto 0;background:transparent;border:0;color:inherit;font-size:2rem;line-height:1.2;cursor:pointer;padding:4px 10px';
+document.querySelector('.print-tools').after(gear);
 const dialog=document.createElement('dialog');dialog.style.cssText='width:min(540px,90vw);max-height:85vh;overflow:auto;border:1px solid #91a6c0;border-radius:12px;padding:20px;background:#fff;color:#263d58;font:inherit';document.body.append(dialog);
 const allowed=k=>!selectedKeys||selectedKeys.includes(k);
 const availableButton=b=>groups.find(g=>g.key===b.dataset.class).keys.some(allowed);
@@ -84,7 +84,7 @@ function printExercise(corrected){
 function printResults(){
  if(!completed.length)return;
  const student=$('student-name').value.trim();
- const heading='<h1>Natures</h1><h2>Résultats et corrigés</h2><p class="meta">Nom : '+(student?escapeHTML(student):'...........................................')+'</p>';
+ const heading='<h1 style="text-align:center">Natures</h1><h2>Résultats et corrigés</h2><p class="meta">Nom : '+(student?escapeHTML(student):'...........................................')+'</p>';
  const pages=completed.map(p=>'<section class="part"><h2>Partie '+p.number+'</h2><p class="score">Score : '+p.score+' / '+p.items.length+'</p><ol>'+p.items.map((item,i)=>'<li><span class="term">'+escapeHTML(item.word)+'</span> — <span class="answer">'+escapeHTML(item.answers.map(full).join(' · '))+'</span><div class="student">Votre réponse : '+escapeHTML(full(p.answers[i].choice))+' — '+(p.answers[i].ok?'juste':'incorrecte')+'</div></li>').join('')+'</ol></section>').join('');
  openPrint('Natures — Mes résultats',heading+pages+'<footer>© Pierre Lemétayer – 2026</footer>');
 }
