@@ -76,3 +76,6 @@ button.wrong,.subchoices button.wrong{background:#ffe0e0;border-color:#d35c5c;co
 /* Lien d'impression du bandeau : aucun fond hérité de l'ancien thème rose. */
 #print-toggle{background:transparent;border:0;color:#285b60;padding:4px 7px;border-radius:0}
 #print-toggle:hover:not(:disabled){background:transparent;color:#306f75}
+
+/* Rapprocher les paramètres du lien d’impression. */
+header .print-tools{margin-bottom:0}
