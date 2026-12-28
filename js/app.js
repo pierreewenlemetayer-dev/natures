@@ -75,18 +75,21 @@ function openPrint(title,body){
  if(!win){alert('Autorisez les fenêtres surgissantes pour imprimer ou enregistrer en PDF.');return;}
  win.document.open();win.document.write(html);win.document.close();win.focus();win.print();
 }
+function studentMeta(withDate=false){
+ const name= $('student-name')?.value.trim()||'...........................................';
+ const schoolClass= $('student-class')?.value.trim()||'................';
+ return '<p class="meta">Nom : '+escapeHTML(name)+' &nbsp; Classe : '+escapeHTML(schoolClass)+(withDate?' &nbsp; Date : ................':'')+'</p>';
+}
 function printExercise(corrected){
  let items;try{items=build();}catch(err){console.error(err);alert('Impossible de préparer un exercice.');return;}
  const heading='<h1>Natures</h1><h2>Identifiez la classe grammaticale des mots</h2>';
- const student=$('student-name').value.trim();
- const questions='<section class="sheet">'+heading+'<p class="meta">Nom : '+(student?escapeHTML(student):'...........................................')+' &nbsp; Classe : ................ Date : ................</p><ol>'+items.map(item=>'<li><span class="term">'+escapeHTML(item.word)+'</span><div class="writing">Nature : ...................................................................................................</div></li>').join('')+'</ol><footer>© Pierre Lemétayer – 2026</footer></section>';
- const answers=corrected?'<section class="sheet">'+heading+'<h2>Corrigé</h2><p class="meta">Nom : '+(student?escapeHTML(student):'...........................................')+'</p><ol class="correction">'+items.map(item=>'<li><span class="term">'+escapeHTML(item.word)+'</span><div class="answer">'+escapeHTML(item.answers.map(full).join(' · '))+'</div></li>').join('')+'</ol><footer>© Pierre Lemétayer – 2026</footer></section>':'';
+ const questions='<section class="sheet">'+heading+studentMeta(true)+'<ol>'+items.map(item=>'<li><span class="term">'+escapeHTML(item.word)+'</span><div class="writing">Nature : ...................................................................................................</div></li>').join('')+'</ol><footer>© Pierre Lemétayer – 2026</footer></section>';
+ const answers=corrected?'<section class="sheet">'+heading+'<h2>Corrigé</h2>'+studentMeta()+'<ol class="correction">'+items.map(item=>'<li><span class="term">'+escapeHTML(item.word)+'</span><div class="answer">'+escapeHTML(item.answers.map(full).join(' · '))+'</div></li>').join('')+'</ol><footer>© Pierre Lemétayer – 2026</footer></section>':'';
  openPrint('Natures — Exercice'+(corrected?' et corrigé':''),questions+answers);
 }
 function printResults(){
  if(!completed.length)return;
- const student=$('student-name').value.trim();
- const heading='<h1 style="text-align:center">Natures</h1><h2>Résultats et corrigés</h2><p class="meta">Nom : '+(student?escapeHTML(student):'...........................................')+'</p>';
+ const heading='<h1 style="text-align:center">Natures</h1><h2>Résultats et corrigés</h2>'+studentMeta();
  const pages=completed.map(p=>'<section class="part"><h2>Partie '+p.number+'</h2><p class="score">Score : '+p.score+' / '+p.items.length+'</p><ol>'+p.items.map((item,i)=>'<li><span class="term">'+escapeHTML(item.word)+'</span> — <span class="answer">'+escapeHTML(item.answers.map(full).join(' · '))+'</span><div class="student">Votre réponse : '+escapeHTML(full(p.answers[i].choice))+' — '+(p.answers[i].ok?'juste':'incorrecte')+'</div></li>').join('')+'</ol></section>').join('');
  openPrint('Natures — Mes résultats',heading+pages+'<footer>© Pierre Lemétayer – 2026</footer>');
 }
